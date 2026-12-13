@@ -2,7 +2,7 @@
 
 One to-do list for [the web](https://master-list.leolunelove.chatgpt.site) and Mac. Give each task a priority and tick it off when it’s done. Search includes completed tasks, and you can restore any of them.
 
-[Download Master List for Mac](https://github.com/leolunelove/master-list/releases/latest) · [Changelog](src/releases.json) · [Build instructions](src/BUILD.md)
+[Download for Mac](https://github.com/leolunelove/master-list/raw/refs/heads/main/site/Master-List-Mac-1.0.3.zip) · [Offline HTML](https://github.com/leolunelove/master-list/raw/refs/heads/main/offline/Master-List.html) · [Releases](https://github.com/leolunelove/master-list/releases) · [Changelog](src/releases.json) · [Build instructions](src/BUILD.md)
 
 ![Master List with six sample tasks grouped by priority](preview/list.png)
 
@@ -26,7 +26,7 @@ To regenerate the standalone HTML and the hosted list from the same templates, u
 
 ```sh
 cd src
-node build-web.cjs "../Master List.html" ../site
+node build-web.cjs ../offline/Master-List.html ../site
 ```
 
 To build the universal Mac app, run `bash src/build.sh` from the repository root on a Mac with the Swift toolchain and macOS SDK. The app runs on macOS 13 or later, on Apple silicon and Intel. This build is ad hoc signed and has no Apple notarisation. macOS may block downloaded copies.
