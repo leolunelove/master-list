@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
+<link rel="icon" href="data:image/png;base64,ICON">
+<title>Master List</title>
+<style>
+:root{--bg:#faf9f6;--ink:#20201e;--muted:#696963;--line:#e4e3dc;--blue:#345df6;font-family:-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p{margin:0}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit}
+button{background:none;border:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;gap:7px;border-radius:8px;transition:background .15s,transform .14s}
+button:hover{background:#17150f0b}button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:3px solid #6680ff;outline-offset:2px}
+button svg{flex:none}
+main{width:min(calc(100% - 64px),708px);margin:auto;padding:clamp(46px,9vh,105px) 0 110px}
+header,.line,form,.row,.tools,.pair,.actions{display:flex;align-items:center}
+header{gap:14px;margin-bottom:32px}
+header>svg{width:82px;height:auto;margin-left:-5px}
+h1{font-size:46px;line-height:1.1;font-weight:760;letter-spacing:-2.4px}
+h1 span{position:relative}
+h1 svg{position:absolute;left:-2%;top:94%;width:110%;height:auto}
+.tools{margin-left:auto;gap:7px}
+.icon{width:39px;height:39px;color:#494944;border-radius:50%}
+#add{border-radius:16px;gap:14px;background:white;padding:10px 10px 10px 21px;border:1px solid #dfdfd9;transition:box-shadow .15s,border-color .15s}
+#add:focus-within{border-color:#96abff;box-shadow:0 0 0 3px #3964fa11}
+input{padding:0;flex:1;border:0;min-width:0;background:none;font-size:18px;letter-spacing:-.35px}
+input::placeholder{color:#878780}
+#add input:focus,#find input:focus{outline:0}
+.primary{background:var(--blue);color:white;border-radius:12px;font-weight:600;min-height:44px;padding:0 16px}
+#submit{width:44px;height:44px;padding:0}
+.primary:hover{background:#254ddc}
+.line{gap:9px;margin:35px 0 5px;padding-left:2px;min-height:34px}
+h2,.archive{font-weight:650;letter-spacing:-.5px;font-size:19px}
+.count{font-weight:500;color:#696963;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:0}
+#sort{font-size:14px;font-weight:500;color:var(--muted);margin-left:auto;min-height:34px;padding:0 6px}
+.row{padding:13px 4px 13px 0;gap:12px;min-height:65px;border-bottom:1px solid var(--line);transition:opacity .17s}
+.check{width:32px;height:34px;flex:none;border-radius:50%;background:none!important}
+.check span{width:23px;height:23px;border-radius:50%;border:2px solid #b9bab3;color:transparent;display:grid;place-items:center;transition:.16s}
+.check:hover span{border-color:#3964fa;color:transparent;background:#e7ecff}
+.checked span,.checked:hover span{background:var(--blue);border-color:var(--blue);color:white}
+.task{flex:1;display:block;text-align:left;overflow-wrap:anywhere;font-size:18px;line-height:1.42;letter-spacing:-.3px;min-height:36px;transition:color .2s}
+.task:hover{background:none;color:var(--blue)}
+.done .task,.leaving .task{text-decoration:line-through;color:#81817c}
+.leaving{pointer-events:none;opacity:.54}
+.badge{font-size:13px;display:inline-flex;align-items:center;gap:6px;font-weight:570;padding:6px 11px;border-radius:20px;line-height:17px;white-space:nowrap}
+button.badge:hover{background:var(--badge);filter:brightness(.96)}
+.high{--badge:#ffe7e3;color:#bf3e2e}.medium{--badge:#fff0d0;color:#935900}.low{--badge:#e3edff;color:#2856b4}
+.row .badge,#draftLevel{font-weight:500;padding:9px 8px;font-size:14px}
+.badge .name{color:#65655f}
+.badge:hover .name,#levels .name{color:inherit}
+#levels .badge{background:var(--badge)}
+.bars{display:flex;align-items:flex-end;gap:2px;height:13px}
+.bars i{width:3px;border-radius:1px;background:currentColor;height:5px}
+.bars i+i{height:9px}.bars i+i+i{height:13px}
+.low i+i,.medium i+i+i{opacity:.27}
+.archive{margin-top:23px;gap:10px;font-size:17px;color:var(--muted);padding:7px 4px}
+.archive svg{transition:transform .18s}
+.archive[aria-expanded=true] svg{transform:rotate(90deg)}
+.empty{text-align:center;padding:55px 0 64px;border-bottom:1px solid var(--line)}
+.empty>svg{width:158px;height:79px;margin-bottom:12px}
+.empty p{font-size:15px;color:var(--muted);margin-top:7px}
+#find{gap:10px;margin:-6px 0 22px;padding:6px 0 6px 8px;border-bottom:1px solid #b5b5b0;color:var(--muted)}
+#find input{font-size:16px;color:var(--ink)}
+#popup,dialog{border:1px solid #e3e3de;background:white;box-shadow:0 10px 38px #21211718,0 1px 6px #21211709;border-radius:15px;padding:6px;position:fixed;color:var(--ink);z-index:5;animation:open .14s ease-out;max-height:90dvh;overflow:auto}
+#popup{min-width:175px}
+#popup button{width:100%;display:flex;justify-content:start;gap:10px;min-height:39px;font-size:14px;padding:0 10px;text-align:left}
+#popup small{display:block;font-size:12px;color:#74746f;padding:7px 11px}
+#popup button>svg:last-child{margin-left:auto}
+#popup button.selected{background:#f5f6fa}
+#notice{font-size:15px;position:fixed;bottom:28px;left:50%;transform:translate(-50%);background:#242422;padding:14px 19px;border-radius:14px;color:white;display:flex;align-items:center;gap:18px;width:max-content;max-width:90%;box-shadow:0 6px 16px #20201817;z-index:4}
+#notice button{font-weight:600;color:#bbceff}
+dialog{width:min(420px,90vw);padding:24px;border-radius:21px}
+dialog::backdrop{background:#2526203d;backdrop-filter:blur(3px)}
+dialog input{display:block;width:100%;border:1px solid #deded8;padding:12px;border-radius:10px;margin:20px 0}
+.actions{gap:12px;font-size:15px}.actions button{padding:10px}.actions button:last-child{padding-inline:19px}
+#delete{color:#b23425;margin-right:auto}
+#levels{display:flex;gap:8px;margin-bottom:28px}
+#levels button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:2px}
+#levels button[aria-pressed=false]{filter:grayscale(1)}
+@keyframes open{from{opacity:0;transform:translateY(4px)}}
+@keyframes appear{from{opacity:0;transform:translateY(-5px)}}
+.fresh{animation:appear .24s ease-out}
+@media(max-width:590px){
+main{width:calc(100% - 36px);padding-top:35px}header{gap:8px;margin-bottom:26px}header>svg{width:60px}h1{font-size:34px;letter-spacing:-1.7px}.tools{gap:0}.icon{width:34px;height:36px}
+#add{gap:8px;padding:8px 8px 8px 14px;border-radius:16px}#submit{width:40px;height:40px;min-height:40px}
+input,.task{font-size:16px}.badge{font-size:12px;padding:5px 9px}.row .badge,#draftLevel{font-size:13px;padding:10px 6px}.row{gap:8px;padding-right:0;min-height:60px}
+.line{margin-top:25px}#draftLevel .name{display:none}.empty{padding-block:42px}.empty p{font-size:14px}#levels{gap:6px}dialog{padding:18px}
+}
+@media(max-width:360px){h1{font-size:29px}header>svg{width:48px}#levels .bars{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main>
+<header>@@dash@@<h1>Master <span>List@@swoop@@</span></h1>
+<div class="tools"><button class="icon" id="search" title="Search tasks (⌘ F)" aria-label="Search tasks"></button><button class="icon" id="more" title="More options" aria-label="More options" aria-haspopup="true"></button></div></header>
+<div id="find" class="pair" hidden><input id="query" placeholder="Search all tasks" aria-label="Search all tasks"><button class="icon" id="close" aria-label="Close search"></button></div>
+<p id="warning" hidden style="margin-bottom:20px;color:#963527" role="alert">Local storage is unavailable. Changes are temporary. Export your list before closing.</p>
+<form id="add" autocomplete="off"><input id="draft" aria-label="New task" placeholder="Add a task…" maxlength="2000"><button id="draftLevel" class="badge" type="button" aria-haspopup="true"></button><button id="submit" class="primary" title="Add task (Enter)" aria-label="Add task"></button></form>
+<div class="line"><h2>To do</h2><span class="count" id="remaining">0</span><button id="sort" aria-haspopup="true"></button></div>
+<div id="active"></div>
+<div id="empty" class="empty">@@plane@@<h2></h2><p></p></div>
+<button class="archive" id="archive" aria-controls="completed" aria-expanded="false">Completed <span class="count" id="total">0</span></button>
+<div id="completed" hidden></div>
+</main>
+<div id="popup" hidden></div>
+<div id="notice" role="status" hidden><span></span><button id="undo">Undo</button></div>
+<dialog id="editor" aria-labelledby="editHeading"><h2 id="editHeading">Edit task</h2><input id="rename" maxlength="2000" aria-label="Task name"><div id="levels"></div><div class="actions"><button id="delete">Delete</button><button id="cancel">Cancel</button><button id="save" class="primary">Save</button></div></dialog>
+<input type="file" accept=".json,application/json" id="file" hidden>
+<script>
+@@js@@
+</script>
+</html>

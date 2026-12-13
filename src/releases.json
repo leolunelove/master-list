@@ -1,0 +1,27 @@
+{
+  "credit": "Made by Leo Lune",
+  "releases": [
+    {
+      "version": "1.0.3",
+      "date": "13 Dec 2026",
+      "text": "Simplified priority labels and added links to Leo’s portfolio and Buy Me a Coffee in Credits."
+    },
+    {
+      "version": "1.0.2",
+      "date": "13 Dec 2026",
+      "text": "Added Credits and Changelog to the website and the ··· menu in both apps."
+    },
+    {
+      "version": "1.0.1",
+      "date": "13 Dec 2026",
+      "text": "Simplified the running mascot and gave the Mac app a matching icon."
+    },
+    {
+      "version": "1.0",
+      "date": "12 Dec 2026",
+      "text": "Launched on Mac and in the browser with one list, three priorities and a searchable archive."
+    }
+  ],
+  "portfolio": "https://leolune.com/",
+  "coffee": "https://buymeacoffee.com/leolune"
+}

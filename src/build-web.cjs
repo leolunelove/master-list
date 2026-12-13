@@ -1,0 +1,18 @@
+const fs=require('fs'),read=p=>fs.readFileSync(p,'utf8')
+const site=process.argv[3], icon=fs.readFileSync('art/favicon.png').toString('base64')
+const info=read('release-ui.js').replace('/*RELEASES*/null',()=>JSON.stringify(JSON.parse(read('releases.json'))).replaceAll('<','\\u003c'))
+const styles=read('release-ui.css')
+let html=read('page.html').replace('ICON',icon).replace(/@@(dash|plane|swoop)@@/g,(_,n)=>read('art/'+n+'.svg').replace('<svg','<svg aria-hidden="true"'))
+ .replace('</style>',styles+'\n</style>')
+ .replace('@@js@@',()=>info.replace('/*ICON*/','data:image/png;base64,'+icon)+';\n'+read('app.js'))
+fs.writeFileSync(process.argv[2] || '../Master List.html',html)
+if(site){
+ fs.writeFileSync(site+'/release-ui.css',styles)
+ fs.writeFileSync(site+'/release-ui.js',info.replace('/*ICON*/','icon.png'))
+ const hosted=html.replace('<title>Master List</title>', '<title>My tasks · Master List</title>\n<meta name="robots" content="noindex">')
+ .replace('</style>',read('hosted.css')+'</style>')
+ .replace('<header>','<header><a class="home" title="Master List home and Mac download" href="./?home">').replace('</h1>','</h1></a>')
+ .replace('Saved on this device','Saved in this browser')
+ .replace('/*HOME*/',`,[icon('more',17)+'Home & Mac download',()=>location.assign('./?home')]`)
+ fs.writeFileSync(site+'/list.html',hosted)
+}

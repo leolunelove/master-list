@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
+<title>Master List — One simple to-do list for web and Mac</title>
+<meta name="description" content="One to-do list for everything. Set a priority, tick off tasks and keep completed items in one place. Use Master List in your browser or download it for Mac.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<script>
+try {
+ if(!new URLSearchParams(location.search).has('home') && JSON.parse(localStorage.getItem('masterlist.v1'))?.items?.length) location.replace('list.html')
+} catch {}
+</script>
+<link rel="stylesheet" href="style.css">
+<script defer src="home.js"></script>
+<link rel="stylesheet" href="release-ui.css">
+<script defer src="release-ui.js"></script>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <img class="runner" src="dash.svg" width="120" height="108" alt="">
+    <h1>Master <span>List</span></h1>
+  </div>
+  <p class="intro">One to-do list for everything.</p>
+  <section class="example" aria-label="Interactive example. Changes here are just for practice.">
+    <div class="line">
+      <button class="task" role="checkbox" aria-checked="false"><span class="circle"></span>Write it down</button>
+      <button class="priority high" data-index="2"><span class="bars"><i></i><i></i><i></i></span><span>High</span></button>
+    </div>
+    <div class="line">
+      <button class="task" role="checkbox" aria-checked="false"><span class="circle"></span>Set a priority</button>
+      <button class="priority medium" data-index="1"><span class="bars"><i></i><i></i><i></i></span><span>Medium</span></button>
+    </div>
+    <div class="line">
+      <button class="task" role="checkbox" aria-checked="false"><span class="circle"></span>Tick it off</button>
+      <button class="priority low" data-index="0"><span class="bars"><i></i><i></i><i></i></span><span>Low</span></button>
+    </div>
+  </section>
+  <div class="choices">
+    <a class="cta primary" href="list.html" id="start">Open in browser</a>
+    <a class="cta secondary" href="Master-List-Mac-1.0.3.zip" download="Master List 1.0.3 - Mac.zip" id="mac">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17 1c.1 1.4-.5 2.7-1.3 3.6-.9 1-2.2 1.7-3.6 1.6-.2-1.2.5-2.7 1.3-3.6C14.3 1.7 15.8 1 17 1ZM21.4 17c-.5 1.4-.9 2.1-1.6 3.2-1 1.5-2.1 2.9-3.7 2.9-1.4 0-1.9-.9-4-.9-2 0-2.5.9-3.9.9-1.5 0-2.6-1.5-3.6-2.9C1.8 16 .9 10.9 3.3 8.1c1.3-1.5 3-2 4.5-2 1.6 0 3.1 1 4.2 1 1 0 2.8-1.1 4.7-1.1 1 0 3 .2 4.5 2.3-4 2.3-3.4 7.2.2 8.7Z"/></svg>
+      Download for Mac
+    </a>
+  </div>
+  <footer>
+    <button data-panel="Credits" aria-haspopup="dialog">Credits</button>
+    <button data-panel="Changelog" aria-haspopup="dialog">Changelog</button>
+    <button id="about" aria-haspopup="dialog">Storage</button>
+  </footer>
+</main>
+<dialog id="info" aria-labelledby="name">
+  <button type="button" aria-label="Close" class="close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M5 15l10-10"/></svg></button>
+  <div id="storage">
+    <h2 id="name">Your list stays with you</h2>
+    <p>The web app saves tasks in this browser. The Mac app saves them on your Mac. The two copies work independently.</p>
+    <p>To move a list, choose <strong>Export list</strong> in the ··· menu, then <strong>Import list</strong> in the other app. This also works with the offline HTML file.</p>
+    <p>Export a copy before clearing browser data or switching browsers.</p>
+  </div>
+  <div id="install" hidden>
+    <h2 id="macname">Master List for Mac</h2>
+    <p>Version 1.0.3 for macOS 13 or later, on Apple silicon and Intel.</p>
+    <p>Unzip the download and move Master List to Applications. This build is locally signed and hasn’t been notarised by Apple, so macOS may block it.</p>
+    <p>The Mac app keeps its own list. Use the ··· menu to export and import your tasks.</p>
+    <a class="cta primary" href="list.html">Open in browser</a>
+  </div>
+</dialog>
+</body>
+</html>

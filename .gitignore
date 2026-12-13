@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+cache/
+*.app/
+MasterList-arm64
+MasterList-x86_64
+Master List.html
+src/AppIcon.iconset/
+*.dSYM/
+*.xcuserstate
+.env
+.env.*
+tasks.json
+Master List.json
